@@ -1,0 +1,8 @@
+%populate {
+    object AIServices {
+        object AnomalyDetection {
+            parameter Enable = true;
+            parameter ProcessData = "";
+        }
+    }
+}

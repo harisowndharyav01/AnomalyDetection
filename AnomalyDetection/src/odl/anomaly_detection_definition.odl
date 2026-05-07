@@ -1,0 +1,57 @@
+%define {
+    %persistent object AIServices {
+        %persistent object AnomalyDetection {
+            %persistent bool Enable {
+                userflags %upc;
+                default true;
+            }
+
+            %read-only string ProcessData {
+                on action read call process_data_read;
+                userflags %upc;
+                default "";
+            }
+
+            %persistent object Processed_data[] {
+                %persistent string Timestamp {
+                    default "0000-00-00 00:00:00";
+                }
+                %persistent uint32 ProcessID {
+                    default 0;
+                }
+                %persistent string ProcessCMD {
+                    default "";
+                }
+                %persistent string CPU_usage_percentage {
+                    default "0.0";
+                }
+                %persistent string MemusagePercentage {
+                    default "0.0";
+                }
+                %persistent string CPU_Average_percentage {
+                    default "0.0";
+                }
+                %persistent string CPU_MIN_percentage {
+                    default "0.0";
+                }
+                %persistent string CPU_MAX_percentage {
+                    default "0.0";
+                }
+                %persistent string Mem_Average_percentage {
+                    default "0.0";
+                }
+                %persistent string Mem_MIN_percentage {
+                    default "0.0";
+                }
+                %persistent string Mem_MAX_percentage {
+                    default "0.0";
+                }
+            }
+        }
+    }
+}
+
+%populate {
+    on event "dm:object-changed" call anomaly_detection_enable_changed
+        filter 'path == "AIServices.AnomalyDetection." && contains("parameters.Enable")';
+}

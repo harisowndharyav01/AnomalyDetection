@@ -1,0 +1,21 @@
+config PACKAGE_AnomalyDetection
+    tristate
+    select SAH_AMX_ANOMALY_DETECTION
+    default y
+
+if PACKAGE_AnomalyDetection
+
+menu "Anomaly Detection Build Options"
+    depends on PACKAGE_AnomalyDetection
+
+config SAH_AMX_ANOMALY_DETECTION
+    bool "Build Anomaly Detection itself"
+    default y
+
+config SAH_AMX_ANOMALY_DETECTION_ORDER
+    int "Start up order for the Anomaly Detection plugin"
+    default 90
+
+endmenu
+
+endif

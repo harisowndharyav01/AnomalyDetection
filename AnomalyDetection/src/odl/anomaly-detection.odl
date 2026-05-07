@@ -1,0 +1,45 @@
+%config {
+    name = "anomaly-detection";
+    backend-dir = "/usr/bin/mods/amxb";
+    uris = [ "ubus:" ];
+    storage-type = "odl";
+    storage-path = "${rw_data_path}/${name}";
+
+    import-dbg = true;
+
+    odl = {
+        load-dm-events = true,
+        dm-load = true,
+        dm-save = true,
+        dm-save-on-changed = true,
+        dm-save-delay = 1000,
+        directory = "${storage-path}/odl"
+    };
+
+    definition_file = "anomaly_detection_definition.odl";
+    defaults_file = "anomaly_detection_defaults.odl";
+
+    sahtrace = {
+        type = "syslog",
+        level = 500
+    };
+    trace-zones = [
+        "anomaly-detection"
+    ];
+    pcm_svc_config = {
+        "Objects" = "AIServices.AnomalyDetection"
+    };
+}
+
+#include "mod_sahtrace.odl";
+
+import "mod-dmext.so";
+import "anomaly-detection.so" as anomaly_detection;
+
+#include "mod_pcm_svc.odl";
+include "anomaly_detection_definition.odl";
+include "anomaly_detection_defaults.odl";
+
+%define {
+    entry-point anomaly_detection.anomaly_detection_main;
+}
